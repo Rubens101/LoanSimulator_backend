@@ -1,0 +1,20 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = ""
+  url      = env("DATABASE_URL")
+}
+
+model Loan {
+  id            Int      @id @default(autoincrement())
+  amount        Float
+  termMonths    Int
+  interestRate  Float
+  cet           Float
+  iof           Float
+  totalCost     Float
+  userScore     Int
+  createdAt     DateTime @default(now())
+}
